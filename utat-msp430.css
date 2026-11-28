@@ -1,0 +1,36 @@
+html {
+    scroll-behavior: smooth;  
+}
+
+body {
+    font-family:'Courier', Times, serif;
+    margin: 0;
+}
+
+.navbar {
+    position: fixed;            
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    overflow: hidden;
+    background-color: #e3b9c4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navbar a {
+    
+    float: right;
+    display: block;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 20px;
+    font-weight: bolder;
+    text-decoration: none;
+    font-size: 20px;
+
+}
+
+.navbar a:hover {
+    background-color:  #be949f;
+}

@@ -110,17 +110,33 @@ body {
 }
 
 .msp430-img{
-position: absolute;
+    position: absolute;
     bottom: 2vh;
-    left: 3vw;
+    left: 2vw;
     width: clamp(100px, 25vw, 300px); /* Minimum 70px, scales at 12% of screen width, max 180px */
     height: auto;
-    transform: rotate(30deg);
-    z-index: 1;
+    transform: rotate(10deg);
+    z-index: 2;
 }
 
 .msp430-img:hover {
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    z-index: 2
+}
+
+.sprw-obc-img{
+    position: absolute;
+    bottom: -10vh;
+    left: 14vw;
+    width: clamp(100px, 25vw, 300px);
+    height: auto;
+    transform: rotate(45deg);
+    z-index: 1;
+}
+
+.sprw-obc-img:hover{
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    z-index: 2
 }
 
 .draggable-sticker {
@@ -134,31 +150,74 @@ position: absolute;
     touch-action: none;
 }
 
-.clover.is-dragging {
+.draggable-sticker.is-dragging {
     cursor: grabbing;
 }
-
-.projects-section {
-    position: relative;
-    z-index: 2;
-    background-color: #e3b9c4;  
-    color: #ffffff;
-    padding: 5rem 10%;
-    min-height: 60vh;
+.draggable-sticker:hover {
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
 }
-
-.about-section {
+.projects-section {
     position: relative;
     z-index: 2;
     width: 100%;
     aspect-ratio: 4 / 3;              
     background-image: url("images/dot-grid.png");
-    background-size: 100% auto;       
-    background-position: top center;
-    background-repeat: no-repeat;
+    background-size: cover;    
+    background-position: center;   
+    background-repeat: no-repeat;  
     padding: 5rem 10%;
     box-sizing: border-box;
 }
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+.grid-card {
+    display: block;
+    background-color: rgb(180, 206, 165);
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+    color: black;
+    box-sizing: border-box;
+    min-width: 0; /* Prevents long text/images inside a card from forcing it wider than its column */
+}
+.grid-images {
+    flex: 0 0 clamp(70px, 32%, 160px); /* Resizes with the card without exceeding 160px */
+    aspect-ratio: 260 / 190;       /* Keeps your ~4:3 proportions as width changes */
+    width: auto;
+    height: auto;                  /* Overrides the fixed 190px height */
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    display: block;
+}
+
+.card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.grid-card:hover{
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5)
+}
+
+.about-section {
+    position: relative;
+    z-index: 2;
+    background-color: #f0d3db;  
+    color: #ac7685;
+    padding: 5rem 10%;
+    min-height: 60vh;
+}
+
 
 .about-section h2 {
     color: #5b7350;
